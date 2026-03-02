@@ -1,0 +1,52 @@
+#include <stdio.h>
+
+void check()
+{
+    int n, x, r, s = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    x = n;
+    while (x > 0)
+    {
+        r = x % 10;
+        s = s + (r * r * r);
+        x = x / 10;
+    }
+    if (n == s)
+    {
+        printf("%d is an Armstrong number.\n", n);
+    }
+    else
+    {
+        printf("%d is not an Armstrong number.\n", n);
+    }
+}
+
+void print()
+{
+    int n, d, prime;
+    printf("Prime numbers from 2 to 1000:\n");
+    for (n = 2; n <= 1000; n++)
+    {
+        prime = 1;
+        for (d = 2; d * d <= n; d++)
+        {
+            if (n % d == 0)
+            {
+                prime = 0;
+                break;
+            }
+        }
+        if (prime)
+        {
+            printf("%d\t", n);
+        }
+    }
+    printf("\n");
+}
+
+void main()
+{
+    check_armstrong();
+    print();
+}

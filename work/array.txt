@@ -1,0 +1,41 @@
+An array is a collection of variables of the same data type.
+It can store multiple values in same variable, provided that they are of the same type.
+#include<stdio.h>
+
+void main()
+{
+    int a[5], i;
+    int positive = 0, negative = 0, zero = 0;
+
+    printf("Enter 5 integer values:\n");
+    for (i = 0; i < 5; i++)
+    {
+        printf("Enter value %d: ", i + 1);
+        scanf("%d", &a[i]);
+    }
+
+    printf("\nClassification of elements:\n");
+    for (i = 0; i < 5; i++)
+    {
+        if (a[i] > 0)
+        {
+            printf("Positive = %d\n", a[i]);
+            positive++;
+        }
+        else if (a[i] < 0)
+        {
+            printf("Negative = %d\n", a[i]);
+            negative++;
+        }
+        else
+        {
+            printf("Zero = %d\n", a[i]);
+            zero++;
+        }    
+    }
+
+    printf("\nCount Summary:\n");
+    printf("Positive numbers: %d\n", positive);
+    printf("Negative numbers: %d\n", negative);
+    printf("Zeros: %d\n", zero);
+}
